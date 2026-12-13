@@ -1,4 +1,4 @@
-#ifndef DISPLAY_HELPER_H
+ #ifndef DISPLAY_HELPER_H
 #define DISPLAY_HELPER_H
 
 #include "picture.h"
