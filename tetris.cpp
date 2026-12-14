@@ -27,6 +27,18 @@ const int colors[8][3] = {
     {0,80,220},
     {240,130,0}
 };
+// Current falling block
+int blockX = 3;
+int blockY = 0;
+int blockType = 1;
+
+// Shape of Tetris blocks
+int block[4][4] = {
+    {0, 1, 0, 0},
+    {0, 1, 0, 0},
+    {0, 1, 0, 0},
+    {0, 1, 0, 0}
+};
 
 // Draw rectangle
 void drawRect(int x, int y, int w, int h,
@@ -138,14 +150,47 @@ void drawBoard() {
 
         row++;
     }
+    
+}
+// Draw falling block
+void drawFallingBlock() {
+
+    int row = 0;
+
+    while (row < 4) {
+
+        int col = 0;
+
+        while (col < 4) {
+
+            if (block[row][col] == 1) {
+
+                int x = BOARD_X + (blockX + col) * CELL;
+                int y = BOARD_Y + (blockY + row) * CELL;
+
+                drawRect(x + 1, y + 1,
+                         CELL - 2, CELL - 2,
+                         colors[blockType][0],
+                         colors[blockType][1],
+                         colors[blockType][2]);
+            }
+
+            col++;
+        }
+
+        row++;
+    }
 }
 
+// Draw complete screen
 // Draw complete screen
 void drawGame() {
 
     clearScreen();
 
     drawBoard();
+
+    drawFallingBlock();
 
     // Board borders
     drawRect(BOARD_X - 3, BOARD_Y - 3,
