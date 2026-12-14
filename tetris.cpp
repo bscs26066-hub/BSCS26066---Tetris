@@ -5,7 +5,7 @@ using namespace std;
 
 Picture img;
 
-// Board settings
+
 const int ROWS = 20;
 const int COLS = 10;
 const int CELL = 25;
@@ -13,10 +13,10 @@ const int CELL = 25;
 const int BOARD_X = 25;
 const int BOARD_Y = 70;
 
-// Board array
+
 int board[ROWS][COLS];
 
-// RGB colours
+
 const int colors[8][3] = {
     {20,20,30},
     {0,220,220},
@@ -27,20 +27,21 @@ const int colors[8][3] = {
     {0,80,220},
     {240,130,0}
 };
-// Current falling block
+
 int blockX = 3;
 int blockY = 0;
 int blockType = 1;
 
-// Shape of Tetris blocks
+
 int block[4][4] = {
     {0, 1, 0, 0},
     {0, 1, 0, 0},
     {0, 1, 0, 0},
     {0, 1, 0, 0}
 };
+int fallCounter = 0;
 
-// Draw rectangle
+
 void drawRect(int x, int y, int w, int h,
               int r, int g, int b) {
 
@@ -67,7 +68,7 @@ void drawRect(int x, int y, int w, int h,
     }
 }
 
-// Draw one board cell
+
 void drawCell(int row, int col, int color) {
 
     int x = BOARD_X + col * CELL;
@@ -80,7 +81,7 @@ void drawCell(int row, int col, int color) {
              colors[color][2]);
 }
 
-// Clear screen
+
 void clearScreen() {
 
     int y = 0;
@@ -102,7 +103,7 @@ void clearScreen() {
     }
 }
 
-// Initialize board
+
 void initializeBoard() {
 
     int row = 0;
@@ -122,7 +123,7 @@ void initializeBoard() {
     }
 }
 
-// Draw board
+
 void drawBoard() {
 
     int row = 0;
@@ -152,7 +153,7 @@ void drawBoard() {
     }
     
 }
-// Draw falling block
+
 void drawFallingBlock() {
 
     int row = 0;
@@ -182,8 +183,46 @@ void drawFallingBlock() {
     }
 }
 
-// Draw complete screen
-// Draw complete screen
+void moveBlock() {
+
+    
+    if (is_key_pressed(263)) {
+
+        if (blockX > 0) {
+            blockX--;
+        }
+    }
+
+    
+    if (is_key_pressed(262)) {
+
+        if (blockX < COLS - 4) {
+            blockX++;
+        }
+    }
+
+    
+    if (is_key_pressed(264)) {
+
+        if (blockY < ROWS - 4) {
+            blockY++;
+        }
+    }
+
+    fallCounter++;
+
+    if (fallCounter >= 30) {
+
+        if (blockY < ROWS - 4) {
+            blockY++;
+        }
+
+        fallCounter = 0;
+    }
+}
+
+
+
 void drawGame() {
 
     clearScreen();
@@ -192,7 +231,7 @@ void drawGame() {
 
     drawFallingBlock();
 
-    // Board borders
+
     drawRect(BOARD_X - 3, BOARD_Y - 3,
              COLS * CELL + 6, 3,
              150, 150, 150);
@@ -219,8 +258,10 @@ int main() {
 
     while (display(img, 60)) {
 
-        drawGame();
+       moveBlock();
+       drawGame();
     }
+       close_display();
 
     return 0;
 }
